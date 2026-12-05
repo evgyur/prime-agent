@@ -21,6 +21,19 @@ impl SessionUi {
         let (name, args) = pa_types::slash_commands::parse_slash_command(text)
             .unwrap_or_else(|| (String::new(), String::new()));
 
+        if name == "swarm-board" || (name == "swarm" && args.trim() == "board") {
+            self.open_swarm_board(view);
+            return Ok(());
+        }
+        if name == "swarm" {
+            let request = if args.trim().is_empty() {
+                "List available worker models and ask what task to run."
+            } else {
+                args.as_str()
+            };
+            return self.send_prompt(&format!("/skill:swarm {request}"), behavior, view);
+        }
+
         // A bare `/skill:<name>` never sends: the daemon's admission seam would hand the model the
         // expanded protocol as its only user message with no task attached.
         if name.starts_with("skill:") && args.trim().is_empty() {

@@ -58,6 +58,14 @@ impl AgentView {
                 });
             }
             lines.extend(frame);
+            if let Some((text, color)) =
+                crate::swarm_board::status_line(&dock.swarm_workers, &self.chat)
+            {
+                lines.push(vec![self.theme.fg_span(
+                    color,
+                    crate::width::truncate_to_width(&text, width, "…"),
+                )]);
+            }
         }
         // The `/speed` footer (TS `footerSlot`): a dim row only while
         // the display is on with a sample.

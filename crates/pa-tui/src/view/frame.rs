@@ -95,6 +95,14 @@ impl AgentView {
             dock.extend(view.render(&self.theme, width, self.editor.keybindings()));
             Some(dock)
         } else if let Some(panel) = self.info_panel.as_mut() {
+            if panel.swarm_board {
+                let workers = self
+                    .chrome
+                    .activity
+                    .as_ref()
+                    .map_or(&[][..], |dock| dock.swarm_workers.as_slice());
+                panel.update_board(crate::swarm_board::rows(workers, &self.chat));
+            }
             let mut dock = prompt_context;
             dock.extend(panel.render(
                 &self.theme,

@@ -52,6 +52,7 @@ pub enum InfoPanelAction {
 /// frame (a stale budget would front-crop the rule and title away).
 #[derive(Debug, Clone, PartialEq)]
 pub struct InfoPanel {
+    pub(crate) swarm_board: bool,
     title: Option<String>,
     content: InfoContent,
     /// The content window's first row (0 = the top of the document).
@@ -66,6 +67,7 @@ impl InfoPanel {
     #[must_use]
     pub fn new(title: Option<String>, content: InfoContent) -> Self {
         Self {
+            swarm_board: false,
             title,
             content,
             scroll: 0,
@@ -74,6 +76,14 @@ impl InfoPanel {
                 width: 0,
                 rows: Vec::new(),
             },
+        }
+    }
+
+    pub(crate) fn update_board(&mut self, rows: Vec<ClientLine>) {
+        let content = InfoContent::Rows(rows);
+        if self.content != content {
+            self.content = content;
+            self.layout.width = 0;
         }
     }
 

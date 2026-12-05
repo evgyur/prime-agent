@@ -707,3 +707,26 @@ fn a_completed_skill_with_args_sends_the_command_and_request() {
         "the with-args submit shows no notice: {all}"
     );
 }
+
+#[test]
+fn swarm_alias_dispatches_to_the_skill() {
+    for (command, request) in [
+        (
+            "/swarm",
+            "List available worker models and ask what task to run.",
+        ),
+        (
+            "/swarm reviewer=test-provider/review-model",
+            "reviewer=test-provider/review-model",
+        ),
+    ] {
+        let (_, prompts) = run_plan_with_prompts(vec![
+            HeadlessStep::WaitMs(300),
+            HeadlessStep::Type(command.to_string()),
+            HeadlessStep::Key(enter()),
+            HeadlessStep::WaitMs(300),
+        ]);
+        assert_eq!(prompts.len(), 1);
+        assert_eq!(prompts[0]["message"], format!("/skill:swarm {request}"));
+    }
+}

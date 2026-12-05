@@ -643,6 +643,10 @@ impl SessionUi {
                 .await;
             return Ok(());
         }
+        if view.editor.keybindings().matches(&id, "app.swarm.board") {
+            self.open_swarm_board(view);
+            return Ok(());
+        }
         if view.editor.keybindings().matches(&id, "app.tools.expand") {
             self.cycle_detail(view);
             return Ok(());
@@ -956,6 +960,7 @@ pub(crate) fn opening_echo_key_claimed(
         || kb.matches(id, "app.model.cycleForward")
         || kb.matches(id, "app.model.cycleBackward")
         || kb.matches(id, "app.tools.expand")
+        || kb.matches(id, "app.swarm.board")
         || kb.matches(id, "app.subagents.focus")
         || kb.matches(id, "app.editor.external")
         || kb.matches(id, "app.prompt.stash")

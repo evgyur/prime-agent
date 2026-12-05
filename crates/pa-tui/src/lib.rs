@@ -106,6 +106,7 @@ pub mod side_question;
 pub mod snapshot;
 pub mod subagents;
 mod suspend;
+mod swarm_board;
 mod terminal_image;
 pub mod theme;
 pub mod toast;

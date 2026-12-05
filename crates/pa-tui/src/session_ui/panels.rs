@@ -91,6 +91,7 @@ impl SessionUi {
                 dock.step(self.activity_group, crate::chrome::ActivityDirection::Prev);
         }
         view.chrome.activity = Some(crate::chrome::ActivityDock {
+            swarm_workers: crate::swarm_board::workers(&self.roster, &identity),
             selected: self.activity_group,
             focused: self.subagents_focused,
             ..dock
@@ -132,6 +133,7 @@ impl SessionUi {
         // still seeds) never bloat the indicator — they render in the
         // scoped agents view.
         crate::chrome::ActivityDock {
+            swarm_workers: Vec::new(),
             subagents_running_direct: self.subagent_counts.running_direct,
             subagents_running_nested: self.subagent_counts.running_nested,
             heartbeats: self.heartbeat_catalog.len(),
@@ -286,6 +288,16 @@ impl SessionUi {
         });
         self.subagents_focused = false;
         self.update_subagent_summary(view);
+        self.dirty = true;
+    }
+
+    pub(super) fn open_swarm_board(&mut self, view: &mut AgentView) {
+        let mut panel = crate::info_panel::InfoPanel::new(
+            Some("Swarm board".into()),
+            InfoContent::Rows(Vec::new()),
+        );
+        panel.swarm_board = true;
+        view.info_panel = Some(panel);
         self.dirty = true;
     }
 

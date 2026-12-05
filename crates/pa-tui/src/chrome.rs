@@ -121,6 +121,7 @@ pub enum ActivityDirection {
 /// sanctioned divergence).
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ActivityDock {
+    pub swarm_workers: Vec<crate::swarm_board::Worker>,
     /// The directly-running children right now (one addend of the dock's
     /// single running total).
     pub subagents_running_direct: usize,
@@ -743,6 +744,9 @@ pub fn render_activity_dock_segments(
         let start = line.iter().map(|s| str_width(&s.content)).sum();
         let spans = match group {
             ActivityGroup::Subagents => {
+                if !dock.swarm_workers.is_empty() {
+                    line.push(theme.fg_span(ThemeColor::Accent, "Swarm · Alt+S board  "));
+                }
                 vec![theme.fg_span(running_color(running), format!("◆ {running} subagents"))]
             }
             ActivityGroup::Heartbeats => {

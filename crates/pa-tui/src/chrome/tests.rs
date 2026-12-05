@@ -325,6 +325,7 @@ fn prompt_bar_subagent_segment_is_the_running_count_only() {
 fn activity_dock_selection_is_the_hover_colored_band() {
     let theme = Theme::builtin("prime", ColorMode::TrueColor);
     let dock = ActivityDock {
+        swarm_workers: Vec::new(),
         subagents_running_direct: 1,
         subagents_running_nested: 1,
         heartbeats: 3,
