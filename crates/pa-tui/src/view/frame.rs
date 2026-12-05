@@ -96,12 +96,13 @@ impl AgentView {
             Some(dock)
         } else if let Some(panel) = self.info_panel.as_mut() {
             if panel.swarm_board {
+                    self.swarm_inbox.refresh();
                 let workers = self
                     .chrome
                     .activity
                     .as_ref()
                     .map_or(&[][..], |dock| dock.swarm_workers.as_slice());
-                panel.update_board(crate::swarm_board::rows(workers, &self.chat));
+                panel.update_board(crate::swarm_board::rows(workers, &self.chat, &self.swarm_inbox));
             }
             let mut dock = prompt_context;
             dock.extend(panel.render(

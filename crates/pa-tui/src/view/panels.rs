@@ -58,8 +58,9 @@ impl AgentView {
                 });
             }
             lines.extend(frame);
+            if !dock.swarm_workers.is_empty() { self.swarm_inbox.refresh(); }
             if let Some((text, color)) =
-                crate::swarm_board::status_line(&dock.swarm_workers, &self.chat)
+                crate::swarm_board::status_line(&dock.swarm_workers, &self.chat, &self.swarm_inbox)
             {
                 lines.push(vec![self.theme.fg_span(
                     color,

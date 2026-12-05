@@ -61,6 +61,7 @@ pub struct AgentView {
     /// lanes); renders as the dim strip above the prompt dock.
     pub queued: crate::queued::QueuedMessages,
     pub queue_selected: Option<crate::queued::QueueSelectionItem>,
+    pub(crate) swarm_inbox: crate::swarm_board::Inbox,
     pub chat: Vec<ChatEntry>,
     /// In-flight bash cards held above the execution indicator while the
     /// agent streams; they flush into the transcript when the turn ends.
@@ -282,6 +283,7 @@ impl AgentView {
             chrome: ChromeState::default(),
             queued: crate::queued::QueuedMessages::default(),
             queue_selected: None,
+            swarm_inbox: Default::default(),
             chat: Vec::new(),
             pending_bash: Vec::new(),
             // A chat starts at the collapsed conversation-detail level
